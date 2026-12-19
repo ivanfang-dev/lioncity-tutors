@@ -668,7 +668,7 @@ export default function TutorMapHero({ stageClassName = '', onRequestArea }) {
               alt={`Map of Singapore. Each blue dot is one of ${IN_PERSON_TUTORS} active tutors who teach in person.`}
               className="absolute inset-0 h-full w-full select-none"
               draggable={false}
-              fetchPriority="high"
+              loading="lazy"
             />
             <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
           </div>

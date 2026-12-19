@@ -4,11 +4,12 @@ import React, { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, useReducedMotion } from "framer-motion";
 import { DURATION, EASE_STANDARD, PRESS, STAGGER, enter } from "@/lib/motion";
+import MapSection from "@/components/MapSection";
 import ShortlistSection from "@/components/ShortlistSection";
 import FeeSection from "@/components/FeeSection";
 import ReviewsWall from "@/components/ReviewsWall";
 import BrowseSection from "@/components/BrowseSection";
-import TutorMapHero from "@/components/TutorMapHero";
+import Image from "next/image";
 import { TuitionRequestSteps } from "@/components/FormSteps";
 import FormStepper from "@/components/FormStepper";
 import TutorPopup from "@/components/TutorPopup";
@@ -33,7 +34,7 @@ export default function HomePageClient() {
   const { currentStep, status, handleSubmit, resetForm } = form;
 
   const scrollToForm = () => formRef.current?.scrollIntoView({ behavior: 'smooth' });
-  // A tap on the hero map carries that neighbourhood into the request.
+  // A tap on the map carries that neighbourhood into the request.
   const requestInArea = (area) => {
     form.setFormData((prev) => ({ ...prev, location: area }));
     scrollToForm();
@@ -74,7 +75,7 @@ Preferred days & timing: `;
           <div className="absolute inset-0 bg-gradient-to-b from-background-subtle/40 to-background-default pointer-events-none" />
 
           <div className="relative max-w-7xl mx-auto w-full py-16 sm:py-20 md:py-24">
-            <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-8 items-center">
+            <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
               {/* Text Content */}
               <motion.div
                 initial="hidden"
@@ -92,7 +93,7 @@ Preferred days & timing: `;
                 // Tutor. Matched in hours." — the entire pitch, and the first
                 // CTA, below the fold. The two-column desktop layout is
                 // unaffected; only the stacking order changed.
-                className="text-center lg:text-left order-1 lg:col-span-6"
+                className="text-center lg:text-left order-1"
               >
                 <motion.p
                   variants={fadeUp}
@@ -205,17 +206,26 @@ Preferred days & timing: `;
                 </motion.div>
               </motion.div>
 
-              {/* The tutor pool on the map, replaying real requests: what a parent is buying, shown. */}
-              <div className="order-2 lg:col-span-6">
-                <TutorMapHero
-                  stageClassName="lg:-mr-6 xl:mr-[calc(-1*(max(0px,(100vw-80rem)/2)+1.5rem))]"
-                  onRequestArea={requestInArea}
+              {/* Image */}
+              <motion.div
+                animate={prefersReducedMotion ? undefined : { scale: [0.97, 1] }}
+                transition={{ duration: DURATION.base, delay: STAGGER * 2, ease: EASE_STANDARD }}
+                className="relative h-[260px] sm:h-[400px] md:h-[450px] lg:h-[520px] rounded-2xl overflow-hidden shadow-xl order-2"
+              >
+                <Image
+                  src="/final.webp"
+                  alt="A dedicated tutor helping a student."
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 94vw, (max-width: 1280px) 45vw, 608px"
+                  className="object-cover"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
         
+        <MapSection onRequestArea={requestInArea} />
         <ShortlistSection />
         <FeeSection />
         
