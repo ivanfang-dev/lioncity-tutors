@@ -492,7 +492,7 @@ const PaginationControls = ({ currentPage, totalPages, onPageChange }) => {
 
 
 // --- Main Client Component ---
-export default function TuitionAssignmentsClient({ initialAssignments, recentlyClosed = [], applyAssignmentId = null }) {
+export default function TuitionAssignmentsClient({ initialAssignments, recentlyClosed = [] }) {
   const router = useRouter();
 
   // --- State Management ---
@@ -515,6 +515,8 @@ export default function TuitionAssignmentsClient({ initialAssignments, recentlyC
 
   // --- Handle URL parameters for direct assignment selection ---
   useEffect(() => {
+    // Read in the browser: searchParams on the server would make the page uncacheable.
+    const applyAssignmentId = new URLSearchParams(window.location.search).get('apply');
     console.log('URL parameter check:', { applyAssignmentId, assignmentsCount: allAssignments.length });
     
     if (applyAssignmentId && allAssignments.length > 0) {
@@ -552,7 +554,7 @@ export default function TuitionAssignmentsClient({ initialAssignments, recentlyC
         }
       }
     }
-  }, [applyAssignmentId, allAssignments]);
+  }, [allAssignments]);
 
   // --- Filtering Logic ---
   const matchesFilters = useCallback((assignment) => {

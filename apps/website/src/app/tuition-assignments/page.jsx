@@ -8,20 +8,23 @@ import TuitionAssignmentsClient from './TuitionAssignmentsClient';
 import { TUITION_ASSIGNMENTS_FAQS } from './faqs.mjs';
 import { DEFAULT_OG_IMAGE } from '@/lib/seo/openGraph';
 
-// Fetches a backend assignment list, cached for 5 minutes; [] on any failure.
+// Served from the CDN and rebuilt at most every 5 minutes.
+export const revalidate = 300;
+
+// Fetches a backend assignment list. Throwing on failure keeps the last good page live;
+// during a build there is no earlier page, so it falls back to [].
 async function getAssignments(path = '/api/assignments') {
   try {
     const response = await fetch(`${BACKEND_URL}${path}`, {
-      next: { revalidate: 300 }
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(50_000),
     });
-    if (!response.ok) {
-        console.error('Failed to fetch assignments:', response.statusText);
-        return [];
-    }
-    return response.json();
+    if (!response.ok) throw new Error(`Backend returned ${response.status}`);
+    return await response.json();
   } catch (error) {
     console.error('Error fetching assignments:', error);
-    return [];
+    if (process.env.NEXT_PHASE === 'phase-production-build') return [];
+    throw error;
   }
 }
 
@@ -59,8 +62,7 @@ export const metadata = {
   },
 };
 
-// ?apply=<id> comes from assignment emails; read here so the list stays server-rendered.
-export default async function TuitionAssignmentsPage({ searchParams }) {
+export default async function TuitionAssignmentsPage() {
   const [initialAssignments, recentlyClosed] = await Promise.all([
     getAssignments(),
     getAssignments('/api/assignments/recently-closed'),
@@ -77,7 +79,7 @@ export default async function TuitionAssignmentsPage({ searchParams }) {
       />
 
       <Suspense fallback={<div>Loading assignments...</div>}>
-        <TuitionAssignmentsClient initialAssignments={initialAssignments} recentlyClosed={recentlyClosed} applyAssignmentId={searchParams?.apply || null} />
+        <TuitionAssignmentsClient initialAssignments={initialAssignments} recentlyClosed={recentlyClosed} />
       </Suspense>
 
       {/* Server-rendered so the answers are in the HTML whatever the listing
