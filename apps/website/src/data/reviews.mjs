@@ -57,21 +57,26 @@ export const GOOGLE_REVIEW_LINK = 'https://g.page/r/CXP-Cmt7Q8MmEAE/review';
 // link and the rest could not be read. Those render with a trailing ellipsis so
 // a reader can see the quote is partial rather than assuming it is the whole
 // review. Never pad a truncated quote with invented wording.
+//
+// `highlight` is an exact substring of the quote, shown in bold for skimmers.
 export const REVIEWS = [
   {
     quote: 'I wanted to share that Ahil is really enjoying his new teacher. Madam Shireen is teaching very well and the children are learning a lot. Ahil looks forward to her class every day. Thank you Madam for your hard work and dedication! 🌻 Thank you 🙏',
     author: 'Jharna',
+    highlight: 'Ahil looks forward to her class every day.',
     source: 'google',
     truncated: false,
   },
   {
     quote: 'The agency made alot of effort to ensure my expectations and preferred choice of tutoring style aligned to whom they chose for my daughter to do a trial lesson. Happy to say they made a right selection and my daughter learns while enjoying the lesson with the tutor.',
     author: 'M Rahmad',
+    highlight: 'my daughter learns while enjoying the lesson with the tutor.',
     source: 'google',
   },
   {
     quote: 'Found this agency from carousel! Met our amazing tutor Mr Junaith. It’s been an amazing month, and we’re so happy with the sessions that he conducted, very professional, very supportive teacher towards his students!',
     author: 'Amanda MB',
+    highlight: 'very professional, very supportive teacher',
     source: 'google',
   },
   {
