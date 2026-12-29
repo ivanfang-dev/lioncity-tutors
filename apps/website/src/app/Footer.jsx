@@ -29,6 +29,8 @@ export default function Footer() {
               <li><Link href="/blog" className="text-gray-600 hover:text-primary transition-colors min-h-11 flex items-center">Our Blog</Link></li>
               <li><Link href="/free-test-papers" className="text-gray-600 hover:text-primary transition-colors min-h-11 flex items-center">Free Test Papers</Link></li>
               <li><Link href="/free-notes" className="text-gray-600 hover:text-primary transition-colors min-h-11 flex items-center">Free Notes</Link></li>
+              <li><Link href="/guides" className="text-gray-600 hover:text-primary transition-colors min-h-11 flex items-center">Exam Guides</Link></li>
+              <li><Link href="/how-to-study" className="text-gray-600 hover:text-primary transition-colors min-h-11 flex items-center">How to Study</Link></li>
             </ul>
           </div>
 
