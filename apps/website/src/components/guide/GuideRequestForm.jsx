@@ -1,8 +1,7 @@
 "use client";
 
 import { MATCH_TIME } from '@/data/promises';
-import { motion } from "framer-motion";
-import { enter } from "@/lib/motion";
+import RiseIn from "@/components/RiseIn";
 import { Button } from "@/components/ui/button";
 import { TuitionRequestSteps } from "@/components/FormSteps";
 import FormStepper from "@/components/FormStepper";
@@ -20,10 +19,7 @@ export default function GuideRequestForm({ student }) {
   return (
     <section className="form-section-gradient">
       <div className="max-w-4xl mx-auto px-6 py-16 sm:py-24">
-        <motion.div
-          className="form-card-container"
-          {...enter()}
-        >
+        <RiseIn className="form-card-container">
           <h2 className="section-title text-primary text-center mb-4">
             Ready to Find The Perfect Tutor?
           </h2>
@@ -54,7 +50,7 @@ export default function GuideRequestForm({ student }) {
               </form>
             )}
           </div>
-        </motion.div>
+        </RiseIn>
       </div>
     </section>
   );

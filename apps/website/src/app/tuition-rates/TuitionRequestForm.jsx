@@ -2,8 +2,7 @@
 
 import { MATCH_TIME } from '@/data/promises';
 import React from "react";
-import { motion } from "framer-motion";
-import { enter } from "@/lib/motion";
+import RiseIn from "@/components/RiseIn";
 import { Button } from "@/components/ui/button";
 import { TuitionRequestSteps } from "../../components/FormSteps";
 import FormStepper from "../../components/FormStepper";
@@ -24,10 +23,7 @@ export default function TuitionRequestForm() {
   return (
     <section id="request" className="form-section-gradient scroll-mt-24">
       <div className="max-w-4xl mx-auto px-6 py-16 sm:py-24">
-        <motion.div
-          className="form-card-container"
-          {...enter()}
-        >
+        <RiseIn className="form-card-container">
           <h2 className="section-title text-primary text-center mb-4">
             Ready to Find The Perfect Tutor?
           </h2>
@@ -37,9 +33,9 @@ export default function TuitionRequestForm() {
           <div className="bg-background-card rounded-xl shadow-lg p-8 border border-border">
             {status.submitted ? (
               <div className="text-center py-10">
-                <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring" }}>
+                <div className="rise-in-pop">
                   <CheckCircle className="text-green-500 w-20 h-20 mx-auto mb-4" />
-                </motion.div>
+                </div>
                 <h2 className="section-title text-primary mb-2">Thank You!</h2>
                 <p className="text-text-default/80 mb-6">We&apos;ve received your request and will send tutor profiles shortly.</p>
                 <Button
@@ -58,7 +54,7 @@ export default function TuitionRequestForm() {
               </form>
             )}
           </div>
-        </motion.div>
+        </RiseIn>
       </div>
     </section>
   );
