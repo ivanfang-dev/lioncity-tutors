@@ -543,7 +543,7 @@ export default function BiologyTuition() {
             actual process before /about-us documents it in full. */}
         <section>
           <div className="text-sm text-gray-600">
-            <p><strong>Tutor vetting:</strong> All tutors are degree-qualified and undergo a background check, demo lesson and vetting of pedagogy before joining our network.</p>
+            <p><strong>Tutor vetting:</strong> Every tutor is reference-checked before we send you a profile.</p>
           </div>
         </section>
 
