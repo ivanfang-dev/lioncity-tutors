@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     question: "What qualifications do your tutors have?",
-    answer: "They range from university undergraduates to MOE-trained teachers. Every tutor is interviewed and reference-checked before we send you a profile."
+    answer: "They range from university undergraduates to MOE-trained teachers. Every tutor is reference-checked before we send you a profile."
   },
   {
     question: "Can I try a lesson before committing?",

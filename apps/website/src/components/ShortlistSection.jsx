@@ -22,7 +22,7 @@ export default function ShortlistSection() {
         </div>
 
         <p className="max-w-xl text-lg leading-relaxed text-gray-600 text-pretty lg:col-span-5 lg:row-start-2 lg:self-start">
-          <span className="font-semibold text-gray-900">Every tutor is interviewed and reference-checked.</span>{' '}
+          <span className="font-semibold text-gray-900">Every tutor is reference-checked.</span>{' '}
           Not the right fit? We&rsquo;ll send more, free.
         </p>
       </div>
