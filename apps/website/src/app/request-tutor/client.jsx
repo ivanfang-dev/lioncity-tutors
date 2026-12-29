@@ -1,21 +1,16 @@
 "use client";
 
 import { MATCH_TIME } from '@/data/promises';
-import React, { Suspense, useEffect, useRef } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useEffect, useRef } from 'react';
 import { Check, Info, CheckCircle, Loader2 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import { DURATION, EASE_STANDARD } from "@/lib/motion";
 import { Button } from "@/components/ui/button";
 import { TuitionRequestSteps } from "@/components/FormSteps";
 import FormStepper from "@/components/FormStepper";
 import useTuitionRequestForm from "@/components/useTuitionRequestForm";
 import { PREFILL_KEY } from "@/components/TutorPopup";
 
-function RequestForTutorContent(){
-  const searchParams = useSearchParams();
+export default function RequestForTutorClient() {
   const formRef = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
   const form = useTuitionRequestForm();
   const { currentStep, status, handleSubmit, resetForm, setFormData } = form;
 
@@ -38,6 +33,8 @@ function RequestForTutorContent(){
       /* Unparseable or unavailable storage falls through to the URL parameters. */
     }
 
+    // Not useSearchParams: that would keep the form out of the server HTML.
+    const searchParams = new URLSearchParams(window.location.search);
     const name = stored?.name || searchParams.get('name');
     const mobile = stored?.mobile || searchParams.get('mobile');
     if (name || mobile) {
@@ -47,7 +44,7 @@ function RequestForTutorContent(){
         mobile: mobile || prevData.mobile,
       }));
     }
-  }, [searchParams, setFormData]);
+  }, [setFormData]);
 
   return (
     <>
@@ -63,22 +60,8 @@ function RequestForTutorContent(){
           {/* Left Column: Form */}
           <div className="lg:col-span-2">
             <section ref={formRef} className="form-section-gradient">
-                {/* Rests VISIBLE and expresses the entrance as keyframes.
-                    `initial={{opacity:0}}` is server-rendered as an inline style,
-                    so the entire form shipped invisible and stayed that way
-                    until framer-motion's observer fired. On a 390px viewport
-                    this reproduced every time: the card measured opacity 0.103
-                    two seconds after load — the primary conversion form on the
-                    page whose only job is that form, effectively blank, with the
-                    visitor given nothing to blame. `amount: 0.3` made it worse
-                    by demanding 30% of a very tall card be on screen at once.
-                    See DESIGN.md § Motion, "Never ship a hidden start state". */}
-                <motion.div
-                    className="form-card-container"
-                    initial={{ opacity: 1, y: 0 }}
-                    animate={prefersReducedMotion ? undefined : { y: [16, 0] }}
-                    transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
-                >
+                {/* Slides without fading, so the form is readable before JS loads. */}
+                <div className="form-card-container hero-rise">
                     <div className="bg-background-card rounded-xl shadow-lg p-5 sm:p-8">
                         {status.submitted ? (
                             <div className="text-center py-10">
@@ -101,7 +84,7 @@ function RequestForTutorContent(){
                             </form>
                         )}
                     </div>
-                </motion.div>
+                </div>
             </section>
           </div>
 
@@ -166,22 +149,4 @@ function RequestForTutorContent(){
     </>
   );
 
-}
-
-export default function RequestForTutorClient() {
-  return (
-    <Suspense
-      fallback={
-        // Reserves roughly the form's height so the page does not jolt when the
-        // real card replaces it, instead of collapsing to one line of raw text.
-        <div className="bg-gray-50 min-h-dvh">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-            <div className="h-[640px] rounded-xl bg-white shadow-lg animate-pulse" />
-          </div>
-        </div>
-      }
-    >
-      <RequestForTutorContent />
-    </Suspense>
-  );
 }
