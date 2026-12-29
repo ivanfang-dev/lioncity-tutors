@@ -2,8 +2,8 @@
 import { MATCH_TIME, TUTOR_COUNT_LABEL } from '@/data/promises';
 import React, { useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { motion, useReducedMotion } from "framer-motion";
-import { DURATION, EASE_STANDARD, PRESS, STAGGER, enter } from "@/lib/motion";
+import { STAGGER } from "@/lib/motion";
+import RiseIn from "@/components/RiseIn";
 import MapSection from "@/components/MapSection";
 import ShortlistSection from "@/components/ShortlistSection";
 import FeeSection from "@/components/FeeSection";
@@ -40,16 +40,8 @@ export default function HomePageClient() {
     scrollToForm();
   };
 
-  const prefersReducedMotion = useReducedMotion();
-
-  // `hidden` is deliberately empty. The hero is the whole pitch and the LCP element,
-  // and a populated hidden state ships the headline, both CTAs and the trust chips at
-  // opacity 0 in the server HTML — blank until hydration, blank forever if JS fails.
-  // Resting visible and expressing the entrance as keyframes keeps the movement while
-  // guaranteeing the hero is readable the moment the HTML lands. Travel only, no fade:
-  // a replayed opacity flash is far more noticeable than a replayed 16px slide.
-  const fadeUp = { hidden: {}, visible: { y: [16, 0] } };
-  const fadeUpTransition = { duration: DURATION.base, ease: EASE_STANDARD };
+  // Hero copy slides up in sequence. CSS, so it runs at first paint without waiting for JS.
+  const rise = (index) => ({ animationDelay: `${index * STAGGER}s` });
 
   const whatsappMessage = `Hi LionCity Tutors! I'd like help finding a tutor.
 
@@ -77,15 +69,7 @@ Preferred days & timing: `;
           <div className="relative max-w-7xl mx-auto w-full py-16 sm:py-20 md:py-24">
             <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
               {/* Text Content */}
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  // Empty hidden state, same reason as `fadeUp`: this container wraps
-                  // the entire hero copy block, so an opacity here blanks all of it.
-                  hidden: {},
-                  visible: { transition: { staggerChildren: STAGGER } },
-                }}
+              <div
                 // Copy first on every width. The photo used to be `order-1` on
                 // mobile, which put a 300px image between the navbar and the
                 // headline: a parent opening the site on a phone saw a stock-ish
@@ -95,18 +79,16 @@ Preferred days & timing: `;
                 // unaffected; only the stacking order changed.
                 className="text-center lg:text-left order-1"
               >
-                <motion.p
-                  variants={fadeUp}
-                  transition={fadeUpTransition}
-                  className="text-sm font-semibold tracking-[0.22em] uppercase text-primary mb-5"
+                <p
+                  style={rise(0)}
+                  className="hero-rise text-sm font-semibold tracking-[0.22em] uppercase text-primary mb-5"
                 >
                   PSLE · O/N-Level · JC
-                </motion.p>
+                </p>
 
-                <motion.h1
-                  variants={fadeUp}
-                  transition={fadeUpTransition}
-                  className="text-gray-900 leading-[0.98] mb-6"
+                <h1
+                  style={rise(1)}
+                  className="hero-rise text-gray-900 leading-[0.98] mb-6"
                 >
                   <span className="block">The <span className="text-primary">Right</span> Tutor.</span>
                   <span className="block">
@@ -130,28 +112,21 @@ Preferred days & timing: `;
                     </span>
                     .
                   </span>
-                </motion.h1>
+                </h1>
 
-                <motion.p
-                  variants={fadeUp}
-                  transition={fadeUpTransition}
-                  className="text-lg sm:text-xl text-gray-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
+                <p
+                  style={rise(2)}
+                  className="hero-rise text-lg sm:text-xl text-gray-600 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
                 >
                   Vetted, MOE-familiar tutors matched by hand — {' '}
                   <span className="font-semibold text-gray-900">within {MATCH_TIME}</span>. And parents never pay an agency fee.
-                </motion.p>
+                </p>
 
-                <motion.div
-                  variants={fadeUp}
-                  transition={fadeUpTransition}
-                  className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-8"
+                <div
+                  style={rise(3)}
+                  className="hero-rise flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start mb-8"
                 >
-                  {/* whileTap makes framer focusable; the button inside is the only Tab stop. */}
-                  <motion.div
-                    {...PRESS}
-                    tabIndex={-1}
-                    className="w-full sm:w-auto"
-                  >
+                  <div className="w-full sm:w-auto transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]">
                     <Button
                       size="cta"
                       // Shorter padding on mobile; label stays 18.7px/700 for WCAG large-text contrast.
@@ -160,7 +135,7 @@ Preferred days & timing: `;
                     >
                       Request tutors
                     </Button>
-                  </motion.div>
+                  </div>
 
                   <a
                     href={whatsappHref}
@@ -174,11 +149,10 @@ Preferred days & timing: `;
                     <span>Or message us on WhatsApp</span>
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </a>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  variants={fadeUp}
-                  transition={fadeUpTransition}
+                <div
+                  style={rise(4)}
                   // The three proof points used to sit in one wrapping row
                   // separated by literal "|" spans. Below ~560px the row wraps
                   // and every separator strands itself at the end of its line —
@@ -187,7 +161,7 @@ Preferred days & timing: `;
                   // the chips stack and the separators are simply not there;
                   // from sm up, where the row provably fits on one line, they
                   // come back and do their job.
-                  className="inline-flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-3 gap-y-2 max-w-full bg-white px-4 py-3 sm:py-2 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 text-sm text-gray-600 justify-center lg:justify-start"
+                  className="hero-rise inline-flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-3 gap-y-2 max-w-full bg-white px-4 py-3 sm:py-2 rounded-2xl sm:rounded-3xl shadow-sm border border-gray-100 text-sm text-gray-600 justify-center lg:justify-start"
                 >
                   <div className="flex items-center gap-1.5">
                     <Star className="w-4 h-4 shrink-0 text-rating fill-current" aria-hidden="true" />
@@ -203,14 +177,13 @@ Preferred days & timing: `;
                     <Users className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
                     <span className="font-medium tabular-nums">{TUTOR_COUNT_LABEL}</span>
                   </div>
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
 
               {/* Image */}
-              <motion.div
-                animate={prefersReducedMotion ? undefined : { scale: [0.97, 1] }}
-                transition={{ duration: DURATION.base, delay: STAGGER * 2, ease: EASE_STANDARD }}
-                className="relative h-[260px] sm:h-[400px] md:h-[450px] lg:h-[520px] rounded-2xl overflow-hidden shadow-xl order-2"
+              <div
+                style={{ animationDelay: `${STAGGER * 2}s` }}
+                className="hero-settle relative h-[260px] sm:h-[400px] md:h-[450px] lg:h-[520px] rounded-2xl overflow-hidden shadow-xl order-2"
               >
                 <Image
                   src="/final.webp"
@@ -220,7 +193,7 @@ Preferred days & timing: `;
                   sizes="(max-width: 1023px) 94vw, (max-width: 1280px) 45vw, 608px"
                   className="object-cover"
                 />
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -236,10 +209,7 @@ Preferred days & timing: `;
     <section ref={formRef} className="section-padding form-section-gradient">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
   
-      <motion.div
-          className="form-card-container"
-          {...enter(0, prefersReducedMotion)}
-      >
+      <RiseIn className="form-card-container">
         <h2 className="text-center text-gray-900 mb-4">Request tutors</h2>
         <p className="text-center text-gray-600 mb-8 sm:mb-10 text-lg max-w-xl mx-auto text-pretty">
             About three minutes. Profiles reach you on WhatsApp within {MATCH_TIME}, and matching is free.
@@ -271,7 +241,7 @@ Preferred days & timing: `;
                     </form>
                 )}
             </div>
-            </motion.div>
+            </RiseIn>
             </div>
         </section>
         

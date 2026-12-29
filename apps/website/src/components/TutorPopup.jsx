@@ -1,9 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import { Check, X } from "lucide-react";
-import { DURATION, EASE_STANDARD } from "@/lib/motion";
 import { MATCH_TIME } from "@/data/promises";
 import { normalizeSgMobile } from "@/lib/phone";
 
@@ -43,7 +41,6 @@ export default function TutorPopup() {
   const [values, setValues] = useState({ name: "", mobile: "" });
   const [mobileError, setMobileError] = useState(null);
   const router = useRouter();
-  const prefersReducedMotion = useReducedMotion();
 
   const panelRef = useRef(null);
   const nameRef = useRef(null);
@@ -180,15 +177,7 @@ export default function TutorPopup() {
     router.push("/request-tutor#form");
   };
 
-  const panelMotion = prefersReducedMotion
-    ? { initial: { opacity: 0 }, animate: { opacity: 1 } }
-    : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 } };
-
-  // Deliberately NOT wrapped in AnimatePresence. An exit animation keeps this
-  // full-screen overlay mounted while it fades, and if the unmount ever fails to
-  // fire the page is left with an invisible `inset-0` sheet at `pointer-events:
-  // auto` — every click on the site swallowed, with nothing on screen to explain
-  // why. A dismissal should be instant anyway; there is no exit worth that risk.
+  // Closes instantly: an exit animation could leave an invisible overlay blocking clicks.
   if (!isOpen) return null;
 
   return (
@@ -204,15 +193,13 @@ export default function TutorPopup() {
         if (event.target === event.currentTarget) close();
       }}
     >
-          <motion.div
+          <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="tutor-popup-title"
             aria-describedby="tutor-popup-description"
-            className="relative my-auto w-full max-w-lg shrink-0 rounded-xl bg-background-card p-5 shadow-xl sm:p-8"
-            {...panelMotion}
-            transition={{ duration: DURATION.base, ease: EASE_STANDARD }}
+            className="rise-in relative my-auto w-full max-w-lg shrink-0 rounded-xl bg-background-card p-5 shadow-xl sm:p-8"
           >
             {/* 44x44 target — the old close control was a 16x32 hit area. */}
             <button
@@ -323,7 +310,7 @@ export default function TutorPopup() {
             <p className="mt-4 text-center text-xs text-text-tertiary">
               We only use your number to send tutor profiles.
             </p>
-      </motion.div>
+      </div>
     </div>
   );
 }

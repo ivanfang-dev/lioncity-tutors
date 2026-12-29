@@ -1,7 +1,6 @@
 import { MATCH_TIME, FIRST_LESSON } from '@/data/promises';
 import React, { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { DURATION, EASE_STANDARD, enter } from "@/lib/motion";
+import RiseIn from "@/components/RiseIn";
 import { ChevronDown } from "lucide-react";
 
 // SEO & Best Practice: FAQ data is kept separate. No changes needed here.
@@ -26,19 +25,6 @@ const faqs = [
 
 // Best Practice: Individual FAQ item is its own component for clarity.
 function FAQItem({ faq, isOpen, onClick }) {
-  const itemVariants = {
-    open: {
-      opacity: 1,
-      height: "auto",
-      transition: { duration: DURATION.base, ease: EASE_STANDARD }
-    },
-    closed: {
-      opacity: 0,
-      height: 0,
-      transition: { duration: DURATION.fast, ease: EASE_STANDARD }
-    }
-  };
-
   return (
     <details className="group/faq" open={isOpen}>
       {/* The toggle handler belongs on the <summary>, not on the <details>.
@@ -57,38 +43,26 @@ function FAQItem({ faq, isOpen, onClick }) {
         <h3 className="text-base sm:text-lg font-semibold text-gray-900 group-hover:text-primary-deep transition-colors duration-200 leading-snug">
           {faq.question}
         </h3>
-        <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: DURATION.fast, ease: EASE_STANDARD }}
-          className="flex-shrink-0"
-        >
+        <div className={`flex-shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}>
           <ChevronDown className={`mt-0.5 h-5 w-5 transition-colors duration-200 ${isOpen ? 'text-primary' : 'text-gray-400'}`} aria-hidden="true" />
-        </motion.div>
+        </div>
       </summary>
       
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="content"
-            initial="closed"
-            animate="open"
-            exit="closed"
-            variants={itemVariants}
-            className="overflow-hidden text-gray-600"
-          >
+      {isOpen && (
+        <div className="faq-expand text-gray-600">
+          <div className="overflow-hidden">
             <div className="max-w-2xl pb-6 leading-relaxed text-pretty">
               {faq.answer}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </details>
   );
 }
 
 
 export default function FAQSection() {
-  const prefersReducedMotion = useReducedMotion();
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggleFAQ = (index) => {
@@ -123,10 +97,7 @@ export default function FAQSection() {
             Anything else? Message us on WhatsApp!
           </p>
         </div>
-        <motion.div
-          className="divide-y divide-gray-300 border-y border-gray-300 lg:col-span-8"
-          {...enter(0, prefersReducedMotion)}
-        >
+        <RiseIn className="divide-y divide-gray-300 border-y border-gray-300 lg:col-span-8">
           {faqs.map((faq, index) => (
             <FAQItem
               key={index}
@@ -135,7 +106,7 @@ export default function FAQSection() {
               onClick={() => toggleFAQ(index)}
             />
           ))}
-        </motion.div>
+        </RiseIn>
       </div>
     </section>
   );
