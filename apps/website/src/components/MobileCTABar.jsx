@@ -39,6 +39,7 @@ export default function MobileCTABar({
   whatsappHref,
   label = 'Request tutors',
   showAfterPx = SHOW_AFTER_PX,
+  heroHasWhatsapp = false,
 }) {
   const [pastHero, setPastHero] = useState(false);
   const [formInView, setFormInView] = useState(false);
@@ -68,12 +69,13 @@ export default function MobileCTABar({
   useEffect(() => {
     const { dataset } = document.documentElement;
     // At the form too: the floating buttons would otherwise sit on its Next Step button.
-    if (isVisible || formInView) dataset[CHROME_FLAG] = 'on';
+    // And over a hero that already has its own WhatsApp button.
+    if (isVisible || formInView || heroHasWhatsapp) dataset[CHROME_FLAG] = 'on';
     else delete dataset[CHROME_FLAG];
     return () => {
       delete document.documentElement.dataset[CHROME_FLAG];
     };
-  }, [isVisible, formInView]);
+  }, [isVisible, formInView, heroHasWhatsapp]);
 
   // No exit animation, for the same reason as TutorPopup and BackToTop: an exit
   // animation keeps this mounted while it fades, and a fixed full-width bar that

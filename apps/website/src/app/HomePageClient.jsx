@@ -4,7 +4,6 @@ import React, { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { STAGGER } from "@/lib/motion";
 import RiseIn from "@/components/RiseIn";
-import MapSection from "@/components/MapSection";
 import ShortlistSection from "@/components/ShortlistSection";
 import FeeSection from "@/components/FeeSection";
 import ReviewsWall from "@/components/ReviewsWall";
@@ -34,11 +33,6 @@ export default function HomePageClient() {
   const { currentStep, status, handleSubmit, resetForm } = form;
 
   const scrollToForm = () => formRef.current?.scrollIntoView({ behavior: 'smooth' });
-  // A tap on the map carries that neighbourhood into the request.
-  const requestInArea = (area) => {
-    form.setFormData((prev) => ({ ...prev, location: area }));
-    scrollToForm();
-  };
 
   // Hero copy slides up in sequence. CSS, so it runs at first paint without waiting for JS.
   const rise = (index) => ({ animationDelay: `${index * STAGGER}s` });
@@ -61,6 +55,7 @@ Preferred days & timing: `;
           onRequest={scrollToForm}
           formRef={formRef}
           whatsappHref={whatsappHref}
+          heroHasWhatsapp
         />
         {/* Hero Section */}
         <section className="relative flex items-center bg-background-default px-4 sm:px-6 overflow-hidden">
@@ -198,7 +193,6 @@ Preferred days & timing: `;
           </div>
         </section>
         
-        <MapSection onRequestArea={requestInArea} />
         <ShortlistSection />
         <FeeSection />
         
@@ -247,7 +241,7 @@ Preferred days & timing: `;
         
         {/* FAQ */}
         <div ref={faqRef}>
-          <FAQSection />
+          <FAQSection whatsappHref={whatsappHref} />
         </div>
 
         <BrowseSection />

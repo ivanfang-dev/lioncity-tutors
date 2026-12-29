@@ -1,7 +1,7 @@
 import React from "react";
 
 // Shared progress header for the multi-step tutor request form.
-// Renders text labels on desktop, numbered circles on mobile, and a fill bar.
+// Renders text labels on desktop, named, numbered circles on mobile, and a fill bar.
 const STEP_LABELS = ["Student Details", "Lesson Details", "Tutor & Contact"];
 
 export default function FormStepper({ currentStep }) {
@@ -20,11 +20,11 @@ export default function FormStepper({ currentStep }) {
             </div>
 
             {/* Mobile: Numbered circles */}
-            <div className="flex sm:hidden justify-between px-4 mb-4">
-                {STEP_LABELS.map((_, i) => {
+            <div className="flex sm:hidden justify-between mb-4">
+                {STEP_LABELS.map((label, i) => {
                     const num = i + 1;
                     return (
-                        <div key={num} className="flex flex-col items-center gap-1">
+                        <div key={num} className="flex w-1/3 flex-col items-center gap-1 text-center">
                             <div
                                 className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
                                     currentStep >= num ? "bg-primary text-white" : "bg-gray-200 text-text-secondary"
@@ -32,7 +32,7 @@ export default function FormStepper({ currentStep }) {
                             >
                                 {num}
                             </div>
-                            <span className="text-xs text-text-secondary">Step {num}</span>
+                            <span className={`text-xs ${currentStep === num ? "font-semibold text-text-default" : "text-text-secondary"}`}>{label}</span>
                         </div>
                     );
                 })}

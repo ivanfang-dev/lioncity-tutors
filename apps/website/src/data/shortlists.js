@@ -16,7 +16,11 @@ export const PHYSICS_TUTOR_COUNT = '60+';
 
 export const PHYSICS_SHORTLIST = {
   // A real request's level, frequency and area, shown as the example brief.
-  request: { title: 'Sec 3 Physics', detail: 'Once a week · Hougang' },
+  request: {
+    title: 'Sec 3 Physics',
+    detail: 'Once a week · Hougang',
+    message: 'Hi, I’m looking for a Sec 3 Physics tutor. Once a week, in Hougang.',
+  },
   tutors: [
     {
       headline: 'Retired polytechnic engineering lecturer',

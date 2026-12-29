@@ -19,8 +19,7 @@ export default function FeeSection() {
             <span className="block text-primary">Never us.</span>
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-gray-600 text-pretty">
-            Matching is free. There is no agency fee on top, and you pay the tutor&rsquo;s rate directly once lessons
-            begin. If the first match is not right, rematching costs nothing either.
+            Matching is free, with no agency fee on top. You pay the tutor&rsquo;s rate directly once lessons begin.
           </p>
         </div>
 

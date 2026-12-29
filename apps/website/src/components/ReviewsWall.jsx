@@ -2,9 +2,10 @@ import { ArrowUpRight, Star } from 'lucide-react';
 import { REVIEWS, REVIEW_SOURCES } from '@/data/reviews.mjs';
 import { ICON_STROKE } from '@/components/guide';
 
-// The lead quote names a tutor and a month: the most specific thing a parent has said.
-const LEAD = REVIEWS.find((r) => r.author === 'Amanda MB') ?? REVIEWS[0];
-const REST = REVIEWS.filter((r) => r !== LEAD);
+// A short lead, then the three reviews that talk about a tutor or a child.
+const byAuthor = (author) => REVIEWS.find((r) => r.author === author);
+const LEAD = byAuthor('mannabelle') ?? REVIEWS[0];
+const REST = ['Amanda MB', 'Jharna', 'M Rahmad'].map(byAuthor).filter(Boolean);
 
 const quoted = (r) => `“${r.quote}${r.truncated ? '…' : ''}”`;
 

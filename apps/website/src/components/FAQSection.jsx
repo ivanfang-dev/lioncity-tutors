@@ -7,15 +7,15 @@ import { ChevronDown } from "lucide-react";
 const faqs = [
   {
     question: "How much does it cost to request a tutor?",
-    answer: "Our matching service is completely free! You only pay the tutor's rate directly to them after the lessons begin."
+    answer: "Nothing. Matching is free, and you pay the tutor’s rate directly to them once lessons begin."
   },
   {
     question: "How quickly will I receive tutor profiles?",
-    answer: `We typically send you tutor profiles within ${MATCH_TIME} of your request. Our team works 7 days a week to ensure fast matching.`
+    answer: `Usually within ${MATCH_TIME} of your request. We work 7 days a week.`
   },
   {
     question: "What qualifications do your tutors have?",
-    answer: "Our tutors range from university undergraduates to MOE teachers. All tutors are carefully vetted and have proven academic excellence."
+    answer: "They range from university undergraduates to MOE-trained teachers. Every tutor is interviewed and reference-checked before we send you a profile."
   },
   {
     question: "Can I try a lesson before committing?",
@@ -62,7 +62,7 @@ function FAQItem({ faq, isOpen, onClick }) {
 }
 
 
-export default function FAQSection() {
+export default function FAQSection({ whatsappHref }) {
   const [openIndex, setOpenIndex] = useState(null);
 
   const toggleFAQ = (index) => {
@@ -94,7 +94,10 @@ export default function FAQSection() {
         <div className="lg:col-span-4">
           <h2 className="text-balance text-gray-900">Questions parents ask</h2>
           <p className="mt-4 text-lg leading-relaxed text-gray-600 text-pretty">
-            Anything else? Message us on WhatsApp!
+            Anything else?{' '}
+            <a href={whatsappHref} target="_blank" rel="noreferrer" className="-my-2 inline-block py-2 font-medium text-primary-deep underline underline-offset-4">
+              Message us on WhatsApp
+            </a>
           </p>
         </div>
         <RiseIn className="divide-y divide-gray-300 border-y border-gray-300 lg:col-span-8">
