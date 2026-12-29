@@ -10,7 +10,7 @@
  */
 
 /** Human-readable review date, shown wherever the figures are attributed. */
-export const RATES_REVIEWED = 'July 2026';
+export const RATES_REVIEWED = 'December 2026';
 
 export const TUTOR_TYPES = ['Undergraduate', 'Full-Time Tutor', 'MOE-Trained Teacher'];
 
