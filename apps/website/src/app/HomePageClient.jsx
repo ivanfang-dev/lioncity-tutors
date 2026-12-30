@@ -165,7 +165,7 @@ Preferred days & timing: `;
                   <span aria-hidden="true" className="hidden sm:inline text-gray-300">|</span>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle className="w-4 h-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span className="font-medium tabular-nums">100+ families matched</span>
+                    <span className="font-medium tabular-nums">200+ families matched</span>
                   </div>
                   <span aria-hidden="true" className="hidden sm:inline text-gray-300">|</span>
                   <div className="flex items-center gap-1.5">
